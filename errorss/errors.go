@@ -14,11 +14,11 @@ func NewErrors(errors []error) error {
 	//	return item != nil
 	//})
 
-	if len(errors) > 0 {
-		return Errors(errors)
+	if len(errors) == 0 {
+		return nil
 	}
 
-	return nil
+	return Errors(errors)
 }
 
 func (receiver Errors) Error() string {

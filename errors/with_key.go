@@ -25,8 +25,8 @@ func NewWithKey(key []any, previous error) error {
 
 func NewWithKeySkipEmpty(key []any, previous error) error {
 
-	if len(key) == 0 && previous == nil {
-		return nil
+	if len(key) == 0 || previous == nil {
+		return previous
 	}
 
 	return NewWithKey(key, previous)
