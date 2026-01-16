@@ -1,4 +1,4 @@
-package errorss
+package errors
 
 import (
 	"strings"
@@ -18,7 +18,16 @@ func NewErrors(errors []error) error {
 		return nil
 	}
 
-	return Errors(errors)
+	for _, err := range errors {
+
+		if err != nil {
+
+			return Errors(errors)
+		}
+	}
+
+	return nil
+
 }
 
 func (receiver Errors) Error() string {
@@ -27,5 +36,5 @@ func (receiver Errors) Error() string {
 		return item.Error()
 	})
 
-	return strings.Join(messages, ", ")
+	return strings.Join(messages, "\r\n")
 }

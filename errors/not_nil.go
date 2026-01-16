@@ -1,4 +1,4 @@
-package errorss
+package errors
 
 import "github.com/samber/lo"
 
