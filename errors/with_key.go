@@ -34,7 +34,7 @@ func NewWithKeySkipEmpty(key []any, previous error) error {
 
 func (receiver *WithKey) Error() string {
 
-	return fmt.Sprintf(`invalid at key "%s" %s`, receiver.Key, receiver.Previous)
+	return fmt.Sprintf(`invalid at key "%v" %s`, receiver.Key, receiver.Previous)
 }
 
 func (receiver *WithKey) Unwrap() error {
