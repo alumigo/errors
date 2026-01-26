@@ -10,9 +10,9 @@ func (this Handlers) Handle(err error, lang language.Tag, subHandlers []Handler)
 
 	handlers := MergeHandlers(this, subHandlers)
 
-	for _, Handler := range this {
+	for _, h := range this {
 
-		result, subErr := Handler.Handle(err, lang, handlers)
+		result, subErr := h.Handle(err, lang, handlers)
 		if subErr {
 			return result, true
 		}

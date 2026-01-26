@@ -3,19 +3,19 @@ package errors
 import "fmt"
 
 type WithKey struct {
-	Key      []any
+	Key      any
 	Previous error
 }
 
-func NewWithKey(key []any, previous error) error {
+func NewWithKey(key any, previous error) error {
 
-	if withKey, ok := previous.(*WithKey); ok {
-
-		return &WithKey{
-			Key:      append(key, withKey.Key...),
-			Previous: withKey.Previous,
-		}
-	}
+	//if withKey, ok := previous.(*WithKey); ok {
+	//
+	//	return &WithKey{
+	//		Key:      key,
+	//		Previous: withKey.Previous,
+	//	}
+	//}
 
 	return &WithKey{
 		Key:      key,
@@ -23,9 +23,9 @@ func NewWithKey(key []any, previous error) error {
 	}
 }
 
-func NewWithKeySkipEmpty(key []any, previous error) error {
+func NewWithKeySkipEmpty(key any, previous error) error {
 
-	if len(key) == 0 || previous == nil {
+	if key == nil || previous == nil {
 		return previous
 	}
 
