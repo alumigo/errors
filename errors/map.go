@@ -5,9 +5,9 @@ import (
 	"strings"
 )
 
-type Map map[string]error
+type Map map[any]error
 
-func NewMap(errors map[string]error) Map {
+func NewMap(errors map[any]error) Map {
 
 	if len(errors) == 0 {
 		return nil

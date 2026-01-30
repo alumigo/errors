@@ -10,7 +10,7 @@ type Errors struct {
 	ComposeHandler[errors.Errors]
 }
 
-func NewValidators() *Errors {
+func NewErrors() *Errors {
 
 	result := &Errors{}
 	result.ComposeHandler = ComposeHandler[errors.Errors]{

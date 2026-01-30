@@ -1,6 +1,8 @@
 package handler
 
 import (
+	"fmt"
+
 	"github.com/aeralia/errors/errors"
 	"golang.org/x/text/language"
 )
@@ -31,14 +33,14 @@ func (this *Map) HandleT(errs errors.Map, lang language.Tag, Hs []Handler) (any,
 
 		resH, ok := Handlers(Hs).Handle(err, lang, Hs)
 		if ok {
-			results[key] = resH
+			results[fmt.Sprint(key)] = resH
 		} else {
 
 			res, ok := Handlers(Hs).Handle(err, lang, Hs)
 			if ok {
-				results[key] = res
+				results[fmt.Sprint(key)] = res
 			} else {
-				results[key] = err.Error()
+				results[fmt.Sprint(key)] = err.Error()
 			}
 		}
 
