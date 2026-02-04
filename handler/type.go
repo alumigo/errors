@@ -1,42 +1,55 @@
 package handler
 
 import (
-	"reflect"
+	"fmt"
+	"text/template"
 
 	"github.com/aeralia/errors/errors"
-	i18n_language "github.com/aeralia/i18n/language"
+	"github.com/aeralia/errors/handler/tpl"
 	"github.com/aeralia/i18n/translatable"
+	"github.com/aeralia/value/container"
 	"golang.org/x/text/language"
 )
 
 type Type struct {
 	ComposeHandler[*errors.Type]
-	translator *i18n_language.Map[translatable.TranslatableT[reflect.Type, any]]
+	Translator container.MapContainerT[language.Tag, translatable.TranslatableT[any]]
 }
 
 func NewTypeDefault() (*Type, error) {
 
-	template, err := translatable.NewTypeTemplateEn()
+	t, err := translatable.NewTypeTemplateEn()
 	if err != nil {
 		return nil, err
 	}
+	tmpl := template.New("")
+	tmpl.Funcs(template.FuncMap{
+		"type": t.Translate,
+	})
+	_, err = tmpl.ParseFS(tpl.Template, string(tpl.TemplateTypeEn))
+	if err != nil {
+		return nil, err
+	}
+	en := translatable.NewTemplate[any](tmpl.Lookup(language.English.String()))
 
-	tmap := i18n_language.NewMap[translatable.TranslatableT[reflect.Type, any]](
-		map[language.Tag]translatable.TranslatableT[reflect.Type, any]{
-			language.English: template,
+	templateMap := translatable.NewMap[translatable.TranslatableT[any]](
+		map[language.Tag]translatable.TranslatableT[any]{
+			language.English: en,
 		},
-		template,
+		en,
 		nil,
 	)
 
-	result := NewType(tmap)
+	result := NewType(templateMap)
 	return result, nil
 }
 
-func NewType(ref *i18n_language.Map[translatable.TranslatableT[reflect.Type, any]]) *Type {
+func NewType(
+	translator container.MapContainerT[language.Tag, translatable.TranslatableT[any]],
+) *Type {
 
 	result := &Type{
-		translator: ref,
+		Translator: translator,
 	}
 	result.ComposeHandler = ComposeHandler[*errors.Type]{
 		HandlerT: result,
@@ -44,17 +57,23 @@ func NewType(ref *i18n_language.Map[translatable.TranslatableT[reflect.Type, any
 	return result
 }
 
-func (r *Type) HandleT(err *errors.Type, lang language.Tag, subHandlers []Handler) (result any, ok bool) {
+func (r *Type) HandleT(err *errors.Type, lang language.Tag, subHandlers []Handler) (any, bool) {
 
-	r.translator.GetItemT(lang).TranslateT(err.Expected, err.Given)
-
-	for _, handler := range subHandlers {
-
-		result, ok = handler.Handle(err, lang, subHandlers)
-		if ok {
-			return
-		}
+	t, tok, terr := r.Translator.GetItemT(lang)
+	if terr != nil {
+		// TODO FIX ERROR
+		fmt.Println(terr)
+		return nil, false
+	}
+	if !tok {
+		return nil, false
 	}
 
-	return
+	result, terr := t.TranslateT(err)
+	if terr != nil {
+		// TODO FIX ERROR
+		fmt.Println(terr)
+		return nil, false
+	}
+	return result, true
 }

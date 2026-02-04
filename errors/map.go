@@ -7,7 +7,7 @@ import (
 
 type Map map[any]error
 
-func NewMap(errors map[any]error) Map {
+func NewMap(errors map[any]error) error {
 
 	if len(errors) == 0 {
 		return nil
@@ -17,7 +17,7 @@ func NewMap(errors map[any]error) Map {
 
 		if err != nil {
 
-			return errors
+			return Map(errors)
 		}
 	}
 
