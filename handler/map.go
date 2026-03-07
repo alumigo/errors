@@ -11,7 +11,7 @@ type Map struct {
 	ComposeHandler[errors.Map]
 }
 
-func NewValidatorMap() *Map {
+func NewMap() *Map {
 
 	result := &Map{}
 
