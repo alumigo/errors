@@ -1,7 +1,7 @@
 package handler
 
 import (
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 	"github.com/samber/lo"
 	"golang.org/x/text/language"
 )

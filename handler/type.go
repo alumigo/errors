@@ -4,10 +4,12 @@ import (
 	"fmt"
 	"text/template"
 
-	"github.com/aeralia/errors/errors"
-	"github.com/aeralia/errors/handler/tpl"
-	"github.com/aeralia/i18n/translatable"
-	"github.com/aeralia/value/container"
+	"github.com/alumigo/errors"
+
+	"github.com/alumigo/container"
+
+	"github.com/alumigo/errors/handler/tpl"
+	"github.com/alumigo/i18n/translatable"
 	"golang.org/x/text/language"
 )
 

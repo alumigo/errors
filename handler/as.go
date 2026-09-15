@@ -1,6 +1,6 @@
 package handler
 
-//import "github.com/aeralia/errors/errors"
+//import "github.com/alumigo/conversion"
 //
 //type As[Error error, Result any] struct {
 //	HandlerT func(Error, []HandlerT[Result]) (Result, bool)

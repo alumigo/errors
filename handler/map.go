@@ -3,7 +3,7 @@ package handler
 import (
 	"fmt"
 
-	"github.com/aeralia/errors/errors"
+	"github.com/alumigo/errors"
 	"golang.org/x/text/language"
 )
 
