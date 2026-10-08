@@ -20,7 +20,7 @@ func NewMessage(
 
 func (receiver *Message) Error() string {
 
-	return fmt.Sprintf("%s: %s", receiver.Message, receiver.Previous)
+	return fmt.Sprintf("%s: %s", receiver.Message, receiver.Previous.Error())
 }
 
 func (receiver *Message) UnWrap() error {
