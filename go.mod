@@ -7,19 +7,19 @@ replace (
 	github.com/alumigo/content_type => ../content_type
 	github.com/alumigo/conversion => ../conversion
 	github.com/alumigo/errors => ../errors
-	github.com/alumigo/factory => ../factory
+
 	github.com/alumigo/function => ../function
 	github.com/alumigo/http_binder => ../http_binder
-	github.com/alumigo/http_reflection => ../http_reflection
+
 	github.com/alumigo/http_server => ../http_server
 	github.com/alumigo/i18n => ../i18n
 	github.com/alumigo/number => ../number
 	github.com/alumigo/openapi => ../openapi
-	github.com/alumigo/reflection => ../reflection
+
 	github.com/alumigo/schema => ../schema
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
-	github.com/alumigo/value => ../value
+
 	github.com/alumigo/wrapper => ../wrapper
 )
 
@@ -33,6 +33,5 @@ require (
 
 require (
 	github.com/alumigo/types v0.0.0-00010101000000-000000000000 // indirect
-	github.com/alumigo/value v1.0.0 // indirect
 	github.com/gookit/goutil v0.7.1 // indirect
 )
