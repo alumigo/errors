@@ -1,10 +1,10 @@
-package handler
+package message
 
 import (
 	"slices"
 )
 
-func MergeHandlers(handlers1 []Handler, handlers2 []Handler) []Handler {
+func Merge(handlers1 []Handler, handlers2 []Handler) []Handler {
 
 	if len(handlers1) == 0 {
 		return handlers2

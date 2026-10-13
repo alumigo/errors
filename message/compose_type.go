@@ -1,27 +1,16 @@
-package handler
+package message
 
 import "golang.org/x/text/language"
 
 type ComposeHandler[Error error] struct {
 	HandlerT[Error]
-	//Handler func(Error, []Handler) (Result, bool)
 }
-
-//func NewType[Error error, Result any](
-//	handler func(Error, []Handler) (Result, bool),
-//) *ComposeHandler[Error, Result] {
-//
-//	return &ComposeHandler[Error, Result]{
-//		Handler: handler,
-//	}
-//}
 
 func (this *ComposeHandler[Error]) Handle(
 	err error,
 	lang language.Tag,
 	handlers []Handler,
-
-) (result any, _ bool) {
+) (result any, _ bool, _ error) {
 
 	asserted, ok := err.(Error)
 	if ok {
@@ -29,5 +18,4 @@ func (this *ComposeHandler[Error]) Handle(
 	}
 
 	return
-
 }
