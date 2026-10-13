@@ -9,25 +9,22 @@ type Map map[any]error
 
 func NewMap(errors map[any]error) error {
 
-	for _, err := range errors {
-
-		if err != nil {
-
-			return Map(errors)
-		}
+	if errors == nil {
+		return nil
 	}
 
-	return nil
+	for key, err := range errors {
 
-}
-
-func NewMapSkipEmpty(errors map[any]error) error {
+		if err == nil {
+			delete(errors, key)
+		}
+	}
 
 	if len(errors) == 0 {
 		return nil
 	}
 
-	return NewMap(errors)
+	return Map(errors)
 
 }
 

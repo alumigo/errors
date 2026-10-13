@@ -1,5 +1,7 @@
 package errors
 
+import "fmt"
+
 type OutOfRange struct {
 	Max   int
 	Given int
@@ -14,5 +16,5 @@ func NewOutOfRange(max int, given int) *OutOfRange {
 
 func (receiver *OutOfRange) Error() string {
 
-	return "TODO "
+	return fmt.Sprintf("%d is out of range, max is %d", receiver.Given, receiver.Max)
 }

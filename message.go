@@ -3,8 +3,8 @@ package errors
 import "fmt"
 
 type Message struct {
-	Message  string
-	Previous error
+	PreviousError
+	Message string
 }
 
 func NewMessage(

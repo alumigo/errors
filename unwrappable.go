@@ -1,6 +1,6 @@
 package errors
 
-type Unwrapper interface {
+type Unwrappable interface {
 	error
 	Unwrap() error
 }

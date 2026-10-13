@@ -4,15 +4,15 @@ import (
 	"golang.org/x/text/language"
 )
 
-type HandlerT[Error error] interface {
-	ComposeHandlerT[Error]
-	Handler
+type MessageT[Error error] interface {
+	ComposeMessageT[Error]
+	Message
 }
 
-type Handler interface {
-	Handle(err error, lang language.Tag, subHandlers []Handler) (any, bool, error)
+type Message interface {
+	Message(err error, lang language.Tag /*, subHandlers []Message*/) (any, bool, error)
 }
 
-type ComposeHandlerT[Error error] interface {
-	HandleT(err Error, lang language.Tag, subHandlers []Handler) (any, bool, error)
+type ComposeMessageT[Error error] interface {
+	MessageT(err Error, lang language.Tag /*, subHandlers []Message*/) (any, bool, error)
 }

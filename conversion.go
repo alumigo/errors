@@ -6,39 +6,34 @@ import (
 )
 
 type Conversion struct {
-	Target        reflect.Type
-	Given         any
-	PreviousError error
+	Target reflect.Type
+	Given  any
 }
 
 func NewConversion(
 	given any,
 	target reflect.Type,
-	previousError error,
 ) *Conversion {
 
 	return &Conversion{
-		Target:        target,
-		Given:         given,
-		PreviousError: previousError,
+		Target: target,
+		Given:  given,
 	}
 }
 
 func NewConversionFromValue(
 	given any,
 	target any,
-	previousError error,
 ) *Conversion {
 
-	return NewConversion(given, reflect.TypeOf(target), previousError)
+	return NewConversion(given, reflect.TypeOf(target))
 }
 
 func (receiver Conversion) Error() string {
 
 	return fmt.Sprintf(
-		"unable to convert %v value to %s, %s.",
+		"failed to convert %v value to %s.",
 		receiver.Given,
 		receiver.Target,
-		receiver.PreviousError,
 	)
 }

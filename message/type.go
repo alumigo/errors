@@ -1,11 +1,9 @@
 package message
 
 import (
-	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
-	conversion2 "github.com/alumigo/i18n/conversion"
-	language2 "github.com/alumigo/i18n/language"
+	"github.com/alumigo/i18n/conversion"
 	"golang.org/x/text/language"
 )
 
@@ -18,27 +16,21 @@ func NewType(
 		return nil, err
 	}
 
-	var defaults conversion.Parameter[*errors.Type]
-	maps := make(map[language.Tag]conversion.Parameter[*errors.Type])
-	for _, v := range tmpl.Templates() {
+	return NewLanguageSubTemplate[*errors.Type](tmpl, language.English, false, nil)
 
-		subName := v.Name()
-		if subName == tmpl.Name() {
-			continue
-		}
+}
 
-		tag, err2 := language.Parse(subName)
-		if err2 != nil {
-			return nil, err2
-		}
+func NewTypeDefault() (*Language[*errors.Type], error) {
 
-		result := conversion2.NewTemplate[*errors.Type](v)
-		maps[tag] = result
-		if tag == language.English {
-			defaults = result
-		}
+	instances, err := conversion.NewTypeEn()
+	if err != nil {
+		return nil, err
 	}
 
-	return NewLanguage[*errors.Type](language2.NewMap(maps, language2.MapOptionDefault(defaults))), nil
+	tmpl, err2 := NewType(instances.ConvertParamT)
+	if err2 != nil {
+		return nil, err2
+	}
 
+	return tmpl, nil
 }

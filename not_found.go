@@ -3,16 +3,13 @@ package errors
 import "fmt"
 
 type NotFound struct {
-	Key any
 }
 
-func NewNotFound(key any) *NotFound {
-	return &NotFound{
-		Key: key,
-	}
+func NewNotFound() *NotFound {
+	return &NotFound{}
 }
 
 func (this *NotFound) Error() string {
 
-	return fmt.Sprintf("'%v' is not found", this.Key)
+	return fmt.Sprintf("is not found")
 }

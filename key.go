@@ -14,7 +14,7 @@ func NewKey(
 	previous error,
 ) error {
 
-	return &Value{
+	return &Key{
 		Given:    given,
 		Previous: previous,
 	}
@@ -22,5 +22,5 @@ func NewKey(
 
 func (receiver *Key) Error() string {
 
-	return fmt.Sprintf("key %v is invalid. %v", receiver.Given, receiver.Previous)
+	return fmt.Sprintf(`key "%v" is invalid. %v`, receiver.Given, receiver.Previous)
 }

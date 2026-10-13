@@ -1,54 +1,54 @@
 package message
 
-//
-//import (
-//	"fmt"
-//
-//	"github.com/alumigo/errors"
-//	"golang.org/x/text/language"
-//)
-//
-//type Map struct {
-//	ComposeHandler[errors.Map]
-//}
-//
-//func NewMap() *Map {
-//
-//	result := &Map{}
-//
-//	result.ComposeHandler = ComposeHandler[errors.Map]{
-//		HandlerT: result,
-//	}
-//	return result
-//}
-//
-//func (this *Map) HandleT(errs errors.Map, lang language.Tag, handlers []Handler) (any, bool) {
-//
-//	results := make(map[string]any, len(handlers))
-//
-//	for key, err := range errs {
-//
-//		if err == nil {
-//			continue
-//		}
-//
-//		resH, ok := Handlers(handlers).Handle(err, lang, handlers)
-//		if ok {
-//
-//			results[fmt.Sprint(key)] = resH
-//
-//		} else {
-//
-//			res, ok := Handlers(handlers).Handle(err, lang, handlers)
-//			if ok {
-//				results[fmt.Sprint(key)] = res
-//			} else {
-//				results[fmt.Sprint(key)] = err.Error()
-//			}
-//		}
-//
-//	}
-//
-//	return results, true
-//
-//}
+import (
+	"fmt"
+
+	"github.com/alumigo/errors"
+	"golang.org/x/text/language"
+)
+
+type Map struct {
+	ComposeHandler[errors.Map]
+	message Message
+}
+
+func NewMap(message Message) *Map {
+
+	result := &Map{
+		message: message,
+	}
+
+	result.ComposeHandler.MessageT = result
+
+	return result
+}
+
+func (this *Map) MessageT(
+	value errors.Map,
+	lang language.Tag,
+) (any, bool, error) {
+
+	results := make(map[string]any, len(value))
+
+	for key, err := range value {
+
+		if err == nil {
+			continue
+		}
+
+		subResult, ok, err2 := this.message.Message(err, lang /*, handlers*/)
+		if !ok || err2 != nil {
+			return nil, ok, err2
+		}
+
+		results[fmt.Sprint(key)] = subResult
+
+	}
+
+	if len(results) == 0 {
+		return nil, true, nil
+	}
+
+	return results, true, nil
+
+}

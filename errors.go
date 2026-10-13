@@ -29,7 +29,7 @@ func NewErrors(errors []error) error {
 func (receiver Errors) Error() string {
 
 	messages := lo.Map(receiver, func(item error, index int) string {
-		return item.Error()
+		return "- " + item.Error()
 	})
 
 	return strings.Join(messages, "\r\n")

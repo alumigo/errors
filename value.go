@@ -22,5 +22,5 @@ func NewValue(
 
 func (receiver *Value) Error() string {
 
-	return fmt.Sprintf("value %v is invalid. %v", receiver.Given, receiver.Previous)
+	return fmt.Sprintf("value '%v' is invalid. %v", receiver.Given, receiver.Previous)
 }

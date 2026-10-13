@@ -3,6 +3,8 @@ package message
 import (
 	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
+	container2 "github.com/alumigo/i18n/container"
+	template2 "github.com/alumigo/strings/template"
 	"golang.org/x/text/language"
 )
 
@@ -11,35 +13,6 @@ type Language[Error error] struct {
 	Translator container.MapContainerT[language.Tag, conversion.Parameter[Error]]
 }
 
-//
-//func NewTypeDefault() (*Language, error) {
-//
-//	t, err := translatable.NewTypeTemplateEn()
-//	if err != nil {
-//		return nil, err
-//	}
-//	tmpl := template.New("")
-//	tmpl.Funcs(template.FuncMap{
-//		"type": t.Translate,
-//	})
-//	//_, err = tmpl.ParseFS(tpl.Template, string(tpl.TemplateTypeEn))
-//	//if err != nil {
-//	//	return nil, err
-//	//}
-//	en := translatable.NewTemplate[any](tmpl.Lookup(language.English.String()))
-//
-//	templateMap := translatable.NewMap[translatable.TranslatableT[any]](
-//		map[language.Tag]translatable.TranslatableT[any]{
-//			language.English: en,
-//		},
-//		en,
-//		nil,
-//	)
-//
-//	result := NewType(templateMap)
-//	return result, nil
-//}
-
 func NewLanguage[Error error](
 	translator container.MapContainerT[language.Tag, conversion.Parameter[Error]],
 ) *Language[Error] {
@@ -47,14 +20,29 @@ func NewLanguage[Error error](
 	result := &Language[Error]{
 		Translator: translator,
 	}
-	result.ComposeHandler.HandlerT = result
+	result.ComposeHandler.MessageT = result
 	return result
 }
 
-func (r *Language[Error]) HandleT(
+func NewLanguageSubTemplate[Type error](
+	tmpl template2.Template,
+	defaultLanguage language.Tag,
+	includeParent bool,
+	options []language.MatchOption,
+) (*Language[Type], error) {
+
+	mapped, err := container2.NewMapKeyLanguage[Type](tmpl, defaultLanguage, includeParent, options)
+	if err != nil {
+		return nil, err
+	}
+
+	return NewLanguage[Type](mapped), nil
+
+}
+
+func (r *Language[Error]) MessageT(
 	e Error,
 	lang language.Tag,
-	subHandlers []Handler,
 ) (any, bool, error) {
 
 	translator, ok, err := r.Translator.GetItemT(lang)
