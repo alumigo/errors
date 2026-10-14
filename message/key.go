@@ -15,22 +15,31 @@ type Key struct {
 }
 
 func NewKey(
-	valueCallback func(v any) (string, error),
+	Translator container.MapContainerT[language.Tag, conversion.Parameter[*errors.Key]],
 	message Message,
-) (*Key, error) {
-
-	tmpl, err := template3.NewKeyLanguageMapped(nil, valueCallback, nil /*, messageCallback*/)
-	if err != nil {
-		return nil, err
-	}
+) *Key {
 
 	result := &Key{
-		Translator: tmpl,
+		Translator: Translator,
 		message:    message,
 	}
 	result.ComposeHandler.MessageT = result
 
-	return result, nil
+	return result
+
+}
+
+func NewKeyDefault(
+	valueCallback func(v any) (string, error),
+	message Message,
+) (*Key, error) {
+
+	tmpl, err := template3.NewKeyLanguageMapped(nil, valueCallback, language.English, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return NewKey(tmpl, message), nil
 
 }
 

@@ -23,21 +23,21 @@ func TestType(t *testing.T) {
 		{
 			name:         "valid type, en",
 			argError:     errors.NewTypeFromValue("", 1),
-			expectResult: "expected type string, got int.",
+			expectResult: "expected type 'string', got 'int'.",
 			argLang:      language.English,
 			expectOk:     true,
 		},
 		{
 			name:         "valid type, jap",
 			argError:     errors.NewTypeFromValue("", 1),
-			expectResult: "期待値: string、実際値: int.",
+			expectResult: "期待値 'string'、実際値 'int'.",
 			argLang:      language.Japanese,
 			expectOk:     true,
 		},
 		{
 			name:         "default type",
 			argError:     errors.NewTypeFromValue("", 1),
-			expectResult: "expected type string, got int.",
+			expectResult: "expected type 'string', got 'int'.",
 			argLang:      language.Chinese,
 			expectOk:     true,
 		},
@@ -49,7 +49,7 @@ func TestType(t *testing.T) {
 
 			instances, err := conversion.NewTypeEn()
 			assert.NoError(t, err)
-			tmpl, err := NewType(instances.ConvertParamT)
+			tmpl, err := NewTypeDefault(instances.ConvertParamT)
 			assert.NoError(t, err)
 
 			result, ok, err2 := tmpl.Message(tc.argError, tc.argLang /*, tc.argHandlers*/)

@@ -30,7 +30,7 @@ func TestMap(t *testing.T) {
 		{
 			name: "ignores nil entries and falls back to error strings",
 			argSubHandlers: []Message{
-				function.ReturnOrPanic(NewType(function.ReturnOrPanic(conversion.NewTypeEn()).ConvertParamT)),
+				function.ReturnOrPanic(NewTypeDefault(function.ReturnOrPanic(conversion.NewTypeEn()).ConvertParamT)),
 				NewError[error](),
 			},
 			argErrors: errors.Map{
@@ -38,7 +38,7 @@ func TestMap(t *testing.T) {
 				"address": fmt.Errorf("error"),
 			},
 			expectResult: map[string]any{
-				"name":    `expected type "string", got "int".`,
+				"name":    `expected type 'string', got 'int'.`,
 				"address": "error",
 			},
 			expectOk: true,

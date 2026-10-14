@@ -15,10 +15,6 @@ func NewType(
 	given reflect.Type,
 ) error {
 
-	//if expected == reflect.TypeOf(reflect.Value{}) {
-	//	panic("expected not to be a pointer to a struct")
-	//}
-
 	return &Type{
 		Expected: expected,
 		Given:    given,

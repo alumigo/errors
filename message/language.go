@@ -10,7 +10,7 @@ import (
 
 type Language[Error error] struct {
 	ComposeHandler[Error]
-	Translator container.MapContainerT[language.Tag, conversion.Parameter[Error]]
+	container.MapContainerT[language.Tag, conversion.Parameter[Error]]
 }
 
 func NewLanguage[Error error](
@@ -18,7 +18,7 @@ func NewLanguage[Error error](
 ) *Language[Error] {
 
 	result := &Language[Error]{
-		Translator: translator,
+		MapContainerT: translator,
 	}
 	result.ComposeHandler.MessageT = result
 	return result
@@ -31,7 +31,7 @@ func NewLanguageSubTemplate[Type error](
 	options []language.MatchOption,
 ) (*Language[Type], error) {
 
-	mapped, err := container2.NewMapKeyLanguage[Type](tmpl, defaultLanguage, includeParent, options)
+	mapped, err := container2.NewMapLanguageFromTemplateKey[Type](tmpl, defaultLanguage, includeParent, options)
 	if err != nil {
 		return nil, err
 	}
@@ -45,7 +45,7 @@ func (r *Language[Error]) MessageT(
 	lang language.Tag,
 ) (any, bool, error) {
 
-	translator, ok, err := r.Translator.GetItemT(lang)
+	translator, ok, err := r.MapContainerT.GetItemT(lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}

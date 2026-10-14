@@ -29,7 +29,7 @@ func TestErrors(t *testing.T) {
 		{
 			name: "ignores nil entries and falls back to error strings",
 			argSubHandlers: []Message{
-				function.ReturnOrPanic(NewType(function.ReturnOrPanic(conversion.NewTypeEn()).ConvertParamT)),
+				function.ReturnOrPanic(NewTypeDefault(function.ReturnOrPanic(conversion.NewTypeEn()).ConvertParamT)),
 				NewError[error](),
 			},
 			argErrors: errors.Errors{
@@ -38,7 +38,7 @@ func TestErrors(t *testing.T) {
 				fmt.Errorf("error"),
 			},
 			expectResult: []any{
-				"expected type \"string\", got \"int\".",
+				"expected type 'string', got 'int'.",
 				"error",
 			},
 			expectOk: true,

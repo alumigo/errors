@@ -2,13 +2,13 @@
 
 {{define "en"}}
 {{- "" -}}
-    expected type "{{ type .Expected }}", got "{{ type .Given }}".
+    expected type '{{ type .Expected }}', got '{{ type .Given }}'.
 {{- "" -}}
 {{end}}
 
 {{define "ja"}}
 {{- "" -}}
     {{- /* machine translated */ -}}
-    期待値 "{{ type .Expected }}"、実際値 "{{ type .Given }}".
+    期待値 '{{ type .Expected }}'、実際値 '{{ type .Given }}'.
 {{- "" -}}
 {{end}}

@@ -10,11 +10,6 @@ import (
 	"golang.org/x/text/language"
 )
 
-//type KeyParameter struct {
-//	Error   *errors.Key
-//	Message func(v error) (string, error)
-//}
-
 func NewKey(
 	tmpl template2.Template,
 	valueCallback func(v any) (string, error),
@@ -34,6 +29,7 @@ func NewKey(
 func NewKeyLanguageMapped(
 	tmpl template2.Template,
 	valueCallback func(v any) (string, error),
+	defaultLanguage language.Tag,
 	options []language.MatchOption,
 ) (*container2.MapLanguageTemplate[conversion.Parameter[*errors.Key]], error) {
 
@@ -43,6 +39,6 @@ func NewKeyLanguageMapped(
 		return nil, err
 	}
 
-	return container2.NewMapKeyLanguage[*errors.Key](tmpl, language.English, false, options)
+	return container2.NewMapLanguageFromTemplateKey[*errors.Key](tmpl, defaultLanguage, false, options)
 
 }
