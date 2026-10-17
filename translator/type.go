@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"github.com/alumigo/container"
@@ -21,7 +21,7 @@ func NewType(
 	result := &Type{
 		Language: NewLanguage[*errors.Type](Translator),
 	}
-	result.Language.ComposeHandler.TranslateT = result
+	result.Language.ComposeHandler.TranslatorT = result
 
 	return result
 

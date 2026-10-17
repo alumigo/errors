@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"github.com/alumigo/errors"
@@ -19,7 +19,7 @@ func NewUnwrapper[E errors.Unwrappable](
 	result := &Unwrapper[E]{
 		message: message,
 	}
-	result.ComposeHandler.TranslateT = result
+	result.ComposeHandler.TranslatorT = result
 	return result
 }
 

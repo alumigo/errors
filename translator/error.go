@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"fmt"
@@ -13,7 +13,7 @@ type Error[E error] struct {
 func NewError[E error]() *Error[E] {
 
 	result := &Error[E]{}
-	result.ComposeHandler.TranslateT = result
+	result.ComposeHandler.TranslatorT = result
 	return result
 }
 

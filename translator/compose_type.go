@@ -1,11 +1,11 @@
-package message
+package translator
 
 import (
 	"golang.org/x/text/language"
 )
 
 type ComposeHandler[Error error] struct {
-	TranslateT[Error]
+	TranslatorT[Error]
 }
 
 func (this ComposeHandler[Error]) Translate(
@@ -15,7 +15,7 @@ func (this ComposeHandler[Error]) Translate(
 
 	asserted, ok := err.(Error)
 	if ok {
-		return this.TranslateT.TranslateT(asserted, lang)
+		return this.TranslatorT.TranslateT(asserted, lang)
 	}
 
 	return nil, false, nil

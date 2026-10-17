@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"github.com/alumigo/errors"
@@ -7,15 +7,15 @@ import (
 
 type Errors struct {
 	ComposeHandler[errors.Errors]
-	message Translate
+	message Translator
 }
 
-func NewErrors(message Translate) *Errors {
+func NewErrors(message Translator) *Errors {
 
 	result := &Errors{
 		message: message,
 	}
-	result.ComposeHandler.TranslateT = result
+	result.ComposeHandler.TranslatorT = result
 
 	return result
 }

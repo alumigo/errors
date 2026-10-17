@@ -1,22 +1,22 @@
-package message
+package translator
 
 import (
 	"fmt"
 	"testing"
 
-	"github.com/alumigo/translator"
-
 	"github.com/alumigo/errors"
 	"github.com/alumigo/function"
+	"github.com/alumigo/translator"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )
 
-func TestErrors(t *testing.T) {
+func TestMap(t *testing.T) {
+
 	tests := []struct {
 		name           string
-		argErrors      errors.Errors
-		argSubHandlers []Translate
+		argErrors      errors.Map
+		argSubHandlers []Translator
 		expectResult   any
 		expectOk       bool
 		expectError    error
@@ -29,18 +29,17 @@ func TestErrors(t *testing.T) {
 		},
 		{
 			name: "ignores nil entries and falls back to error strings",
-			argSubHandlers: []Translate{
+			argSubHandlers: []Translator{
 				function.ReturnOrPanic(NewTypeDefault()),
 				NewError[error](),
 			},
-			argErrors: errors.Errors{
-				nil,
-				errors.NewTypeFromValue("", 1),
-				fmt.Errorf("error"),
+			argErrors: errors.Map{
+				"name":    errors.NewTypeFromValue("", 1),
+				"address": fmt.Errorf("error"),
 			},
-			expectResult: []any{
-				"expected type 'string', actual 'int'.",
-				"*errors.errorString: error",
+			expectResult: map[string]any{
+				"name":    `expected type 'string', actual 'int'.`,
+				"address": "*errors.errorString: error",
 			},
 			expectOk: true,
 		},
@@ -49,8 +48,8 @@ func TestErrors(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			E := NewErrors(translator.Translates(tc.argSubHandlers))
-			result, ok, err := E.TranslateT(tc.argErrors, language.English)
+			instance := NewMap(translator.Translates(tc.argSubHandlers))
+			result, ok, err := instance.TranslateT(tc.argErrors, language.English)
 			assert.Equal(t, tc.expectError, err)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectResult, result)

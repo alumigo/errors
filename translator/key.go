@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"github.com/alumigo/container"
@@ -12,25 +12,25 @@ import (
 
 type Key struct {
 	*Language[*errors.Key]
-	message Translate
+	message Translator
 }
 
 func NewKey(
 	Translator container.MapContainerT[language.Tag, conversion.Parameter[*errors.Key]],
-	message Translate,
+	message Translator,
 ) *Key {
 
 	result := &Key{
 		Language: NewLanguage[*errors.Key](Translator),
 		message:  message,
 	}
-	result.Language.ComposeHandler.TranslateT = result
+	result.Language.ComposeHandler.TranslatorT = result
 
 	return result
 
 }
 
-func NewKeyDefault(message Translate) (*Key, error) {
+func NewKeyDefault(message Translator) (*Key, error) {
 
 	valueEn, err := conversion2.NewValueEn()
 	if err != nil {

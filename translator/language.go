@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"github.com/alumigo/container"
@@ -18,7 +18,7 @@ func NewLanguage[Error error](
 	result := &Language[Error]{
 		MapContainerT: translator,
 	}
-	result.ComposeHandler.TranslateT = result
+	result.ComposeHandler.TranslatorT = result
 	return result
 }
 

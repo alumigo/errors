@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"testing"
@@ -14,7 +14,7 @@ func TestType(t *testing.T) {
 		name         string
 		argError     error
 		argLang      language.Tag
-		argHandlers  []Translate
+		argHandlers  []Translator
 		expectResult string
 		expectOk     bool
 		expectError  error

@@ -1,4 +1,4 @@
-package message
+package translator
 
 import (
 	"fmt"
@@ -9,16 +9,16 @@ import (
 
 type Map struct {
 	ComposeHandler[errors.Map]
-	message Translate
+	message Translator
 }
 
-func NewMap(message Translate) *Map {
+func NewMap(message Translator) *Map {
 
 	result := &Map{
 		message: message,
 	}
 
-	result.ComposeHandler.TranslateT = result
+	result.ComposeHandler.TranslatorT = result
 
 	return result
 }
