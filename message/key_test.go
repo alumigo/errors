@@ -3,6 +3,8 @@ package message
 import (
 	"testing"
 
+	"github.com/alumigo/translator"
+
 	"github.com/alumigo/errors"
 	"github.com/alumigo/function"
 	"github.com/stretchr/testify/assert"
@@ -15,7 +17,7 @@ func TestKey(t *testing.T) {
 		name         string
 		argError     error
 		argLang      language.Tag
-		argHandlers  Message
+		argHandlers  Translate
 		expectResult any
 		expectOk     bool
 		expectError  error
@@ -29,8 +31,8 @@ func TestKey(t *testing.T) {
 			},
 			argLang:  language.English,
 			expectOk: true,
-			argHandlers: Messages{
-				func() Message {
+			argHandlers: translator.Translates{
+				func() Translate {
 					tmpl := function.ReturnOrPanic(NewTypeDefault())
 					return tmpl
 				}(),
@@ -47,7 +49,7 @@ func TestKey(t *testing.T) {
 			)
 			assert.NoError(t, err)
 
-			result, ok, err2 := tmpl.Message(tc.argError, tc.argLang)
+			result, ok, err2 := tmpl.Translate(tc.argError, tc.argLang)
 			assert.Equal(t, tc.expectResult, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err2)

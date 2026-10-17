@@ -7,20 +7,20 @@ import (
 
 type Errors struct {
 	ComposeHandler[errors.Errors]
-	message Message
+	message Translate
 }
 
-func NewErrors(message Message) *Errors {
+func NewErrors(message Translate) *Errors {
 
 	result := &Errors{
 		message: message,
 	}
-	result.ComposeHandler.MessageT = result
+	result.ComposeHandler.TranslateT = result
 
 	return result
 }
 
-func (this *Errors) MessageT(
+func (this *Errors) TranslateT(
 	errors errors.Errors,
 	lang language.Tag,
 ) (any, bool, error) {
@@ -33,7 +33,7 @@ func (this *Errors) MessageT(
 			continue
 		}
 
-		res, ok, err2 := this.message.Message(err, lang)
+		res, ok, err2 := this.message.Translate(err, lang)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}

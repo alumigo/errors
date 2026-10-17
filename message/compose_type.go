@@ -1,19 +1,21 @@
 package message
 
-import "golang.org/x/text/language"
+import (
+	"golang.org/x/text/language"
+)
 
 type ComposeHandler[Error error] struct {
-	MessageT[Error]
+	TranslateT[Error]
 }
 
-func (this *ComposeHandler[Error]) Message(
-	err error,
+func (this ComposeHandler[Error]) Translate(
+	err any,
 	lang language.Tag,
 ) (any, bool, error) {
 
 	asserted, ok := err.(Error)
 	if ok {
-		return this.MessageT.MessageT(asserted, lang /*, handlers*/)
+		return this.TranslateT.TranslateT(asserted, lang)
 	}
 
 	return nil, false, nil

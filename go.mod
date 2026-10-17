@@ -11,12 +11,13 @@ replace (
 	github.com/alumigo/function => ../function
 	github.com/alumigo/http_binder => ../http_binder
 	github.com/alumigo/http_server => ../http_server
-	github.com/alumigo/i18n => ../i18n
 	github.com/alumigo/number => ../number
 	github.com/alumigo/openapi => ../openapi
 	github.com/alumigo/schema => ../schema
 	github.com/alumigo/sonic => ../sonic
 	github.com/alumigo/strings => ../strings
+	github.com/alumigo/template => ../template
+	github.com/alumigo/translator => ../translator
 	github.com/alumigo/types => ../types
 	github.com/alumigo/validator => ../validator
 	github.com/alumigo/wrapper => ../wrapper
@@ -26,8 +27,8 @@ require (
 	github.com/alumigo/container v0.0.0-00010101000000-000000000000
 	github.com/alumigo/conversion v0.0.0-00010101000000-000000000000
 	github.com/alumigo/function v0.0.0-00010101000000-000000000000
-	github.com/alumigo/i18n v1.0.0
-	github.com/alumigo/strings v0.0.0-00010101000000-000000000000
+	github.com/alumigo/template v0.0.0-00010101000000-000000000000
+	github.com/alumigo/translator v0.0.0-00010101000000-000000000000
 	github.com/samber/lo v1.53.0
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/text v0.42.0

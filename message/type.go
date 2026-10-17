@@ -5,8 +5,8 @@ import (
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
-	container2 "github.com/alumigo/i18n/container"
-	conversion2 "github.com/alumigo/i18n/conversion"
+	container2 "github.com/alumigo/translator/container"
+	conversion2 "github.com/alumigo/translator/conversion"
 	"golang.org/x/text/language"
 )
 
@@ -21,7 +21,7 @@ func NewType(
 	result := &Type{
 		Language: NewLanguage[*errors.Type](Translator),
 	}
-	result.Language.ComposeHandler.MessageT = result
+	result.Language.ComposeHandler.TranslateT = result
 
 	return result
 
@@ -49,11 +49,6 @@ func NewTypeDefault() (*Type, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	//tmpl, err := template3.NewTypeLanguageMapped(nil, valueCallback, language.English, nil)
-	//if err != nil {
-	//	return nil, err
-	//}
 
 	return NewType(mapped), nil
 }

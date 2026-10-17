@@ -4,6 +4,8 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/alumigo/translator"
+
 	"github.com/alumigo/errors"
 	"github.com/alumigo/function"
 	"github.com/stretchr/testify/assert"
@@ -14,7 +16,7 @@ func TestErrors(t *testing.T) {
 	tests := []struct {
 		name           string
 		argErrors      errors.Errors
-		argSubHandlers []Message
+		argSubHandlers []Translate
 		expectResult   any
 		expectOk       bool
 		expectError    error
@@ -27,7 +29,7 @@ func TestErrors(t *testing.T) {
 		},
 		{
 			name: "ignores nil entries and falls back to error strings",
-			argSubHandlers: []Message{
+			argSubHandlers: []Translate{
 				function.ReturnOrPanic(NewTypeDefault()),
 				NewError[error](),
 			},
@@ -37,8 +39,8 @@ func TestErrors(t *testing.T) {
 				fmt.Errorf("error"),
 			},
 			expectResult: []any{
-				"expected type 'string', got 'int'.",
-				"error",
+				"expected type 'string', actual 'int'.",
+				"*errors.errorString: error",
 			},
 			expectOk: true,
 		},
@@ -47,7 +49,8 @@ func TestErrors(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			result, ok, err := NewErrors(Messages(tc.argSubHandlers)).MessageT(tc.argErrors, language.English /*, tc.argSubHandlers*/)
+			E := NewErrors(translator.Translates(tc.argSubHandlers))
+			result, ok, err := E.TranslateT(tc.argErrors, language.English)
 			assert.Equal(t, tc.expectError, err)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectResult, result)

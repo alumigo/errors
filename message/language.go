@@ -18,27 +18,11 @@ func NewLanguage[Error error](
 	result := &Language[Error]{
 		MapContainerT: translator,
 	}
-	result.ComposeHandler.MessageT = result
+	result.ComposeHandler.TranslateT = result
 	return result
 }
 
-//func NewLanguageSubTemplate[Type error](
-//	tmpl template2.Template,
-//	defaultLanguage language.Tag,
-//	includeParent bool,
-//	options []language.MatchOption,
-//) (*Language[Type], error) {
-//
-//	mapped, err := container2.NewMapLanguageFromTemplateKey[Type](tmpl, defaultLanguage, includeParent, options)
-//	if err != nil {
-//		return nil, err
-//	}
-//
-//	return NewLanguage[Type](mapped), nil
-//
-//}
-
-func (r *Language[Error]) MessageT(
+func (r *Language[Error]) TranslateT(
 	e Error,
 	lang language.Tag,
 ) (any, bool, error) {

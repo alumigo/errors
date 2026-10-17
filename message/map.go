@@ -9,21 +9,21 @@ import (
 
 type Map struct {
 	ComposeHandler[errors.Map]
-	message Message
+	message Translate
 }
 
-func NewMap(message Message) *Map {
+func NewMap(message Translate) *Map {
 
 	result := &Map{
 		message: message,
 	}
 
-	result.ComposeHandler.MessageT = result
+	result.ComposeHandler.TranslateT = result
 
 	return result
 }
 
-func (this *Map) MessageT(
+func (this *Map) TranslateT(
 	value errors.Map,
 	lang language.Tag,
 ) (any, bool, error) {
@@ -36,7 +36,7 @@ func (this *Map) MessageT(
 			continue
 		}
 
-		subResult, ok, err2 := this.message.Message(err, lang /*, handlers*/)
+		subResult, ok, err2 := this.message.Translate(err, lang /*, handlers*/)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}

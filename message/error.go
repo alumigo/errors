@@ -13,11 +13,11 @@ type Error[E error] struct {
 func NewError[E error]() *Error[E] {
 
 	result := &Error[E]{}
-	result.ComposeHandler.MessageT = result
+	result.ComposeHandler.TranslateT = result
 	return result
 }
 
-func (this *Error[E]) MessageT(errs E, _ language.Tag) (any, bool, error) {
+func (this *Error[E]) TranslateT(errs E, _ language.Tag) (any, bool, error) {
 
 	return fmt.Sprintf("%T: %s", errs, errs.Error()), true, nil
 

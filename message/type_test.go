@@ -14,7 +14,7 @@ func TestType(t *testing.T) {
 		name         string
 		argError     error
 		argLang      language.Tag
-		argHandlers  []Message
+		argHandlers  []Translate
 		expectResult string
 		expectOk     bool
 		expectError  error
@@ -22,7 +22,7 @@ func TestType(t *testing.T) {
 		{
 			name:         "valid type, en",
 			argError:     errors.NewTypeFromValue("", 1),
-			expectResult: "expected type 'string', got 'int'.",
+			expectResult: "expected type 'string', actual 'int'.",
 			argLang:      language.English,
 			expectOk:     true,
 		},
@@ -36,7 +36,7 @@ func TestType(t *testing.T) {
 		{
 			name:         "default type",
 			argError:     errors.NewTypeFromValue("", 1),
-			expectResult: "expected type 'string', got 'int'.",
+			expectResult: "expected type 'string', actual 'int'.",
 			argLang:      language.Chinese,
 			expectOk:     true,
 		},
@@ -49,7 +49,7 @@ func TestType(t *testing.T) {
 			tmpl, err := NewTypeDefault()
 			assert.NoError(t, err)
 
-			result, ok, err2 := tmpl.Message(tc.argError, tc.argLang /*, tc.argHandlers*/)
+			result, ok, err2 := tmpl.Translate(tc.argError, tc.argLang /*, tc.argHandlers*/)
 			assert.Equal(t, tc.expectResult, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err2)

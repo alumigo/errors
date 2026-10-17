@@ -5,34 +5,32 @@ import (
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
-	container2 "github.com/alumigo/i18n/container"
-	conversion2 "github.com/alumigo/i18n/conversion"
+	container2 "github.com/alumigo/translator/container"
+	conversion2 "github.com/alumigo/translator/conversion"
 	"golang.org/x/text/language"
 )
 
 type Key struct {
 	*Language[*errors.Key]
-	message Message
+	message Translate
 }
 
 func NewKey(
 	Translator container.MapContainerT[language.Tag, conversion.Parameter[*errors.Key]],
-	message Message,
+	message Translate,
 ) *Key {
 
 	result := &Key{
 		Language: NewLanguage[*errors.Key](Translator),
 		message:  message,
 	}
-	result.Language.ComposeHandler.MessageT = result
+	result.Language.ComposeHandler.TranslateT = result
 
 	return result
 
 }
 
-func NewKeyDefault(
-	message Message,
-) (*Key, error) {
+func NewKeyDefault(message Translate) (*Key, error) {
 
 	valueEn, err := conversion2.NewValueEn()
 	if err != nil {
@@ -55,27 +53,22 @@ func NewKeyDefault(
 		return nil, err
 	}
 
-	//tmpl, err := template3.NewKeyLanguageMapped(nil, valueCallback, language.English, nil)
-	//if err != nil {
-	//	return nil, err
-	//}
-
 	return NewKey(mapped, message), nil
 }
 
-func (r *Key) MessageT(
+func (r *Key) TranslateT(
 	e *errors.Key,
 	lang language.Tag,
 ) (any, bool, error) {
 
-	result, ok, err := r.Language.MessageT(e, lang)
+	result, ok, err := r.Language.TranslateT(e, lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}
 
 	if e.Previous != nil {
 
-		result2, ok2, err2 := r.message.Message(e.Previous, lang)
+		result2, ok2, err2 := r.message.Translate(e.Previous, lang)
 
 		if !ok2 || err2 != nil {
 			return nil, ok2, err2
