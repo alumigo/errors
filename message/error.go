@@ -1,6 +1,8 @@
 package message
 
 import (
+	"fmt"
+
 	"golang.org/x/text/language"
 )
 
@@ -15,8 +17,8 @@ func NewError[E error]() *Error[E] {
 	return result
 }
 
-func (this *Error[E]) MessageT(errs E, _ language.Tag /*, _ []Message*/) (any, bool, error) {
+func (this *Error[E]) MessageT(errs E, _ language.Tag) (any, bool, error) {
 
-	return errs.Error(), true, nil
+	return fmt.Sprintf("%T: %s", errs, errs.Error()), true, nil
 
 }

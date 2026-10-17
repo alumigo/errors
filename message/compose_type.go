@@ -9,12 +9,12 @@ type ComposeHandler[Error error] struct {
 func (this *ComposeHandler[Error]) Message(
 	err error,
 	lang language.Tag,
-) (result any, _ bool, _ error) {
+) (any, bool, error) {
 
 	asserted, ok := err.(Error)
 	if ok {
 		return this.MessageT.MessageT(asserted, lang /*, handlers*/)
 	}
 
-	return
+	return nil, false, nil
 }

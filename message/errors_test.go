@@ -6,7 +6,6 @@ import (
 
 	"github.com/alumigo/errors"
 	"github.com/alumigo/function"
-	"github.com/alumigo/i18n/conversion"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )
@@ -29,7 +28,7 @@ func TestErrors(t *testing.T) {
 		{
 			name: "ignores nil entries and falls back to error strings",
 			argSubHandlers: []Message{
-				function.ReturnOrPanic(NewTypeDefault(function.ReturnOrPanic(conversion.NewTypeEn()).ConvertParamT)),
+				function.ReturnOrPanic(NewTypeDefault()),
 				NewError[error](),
 			},
 			argErrors: errors.Errors{

@@ -2,7 +2,7 @@
 
 {{define "en"}}
 {{- "" -}}
-    expected type '{{ type .Expected }}', got '{{ type .Given }}'.
+    expected type '{{ type .Expected }}', actual '{{ type .Given }}'.
 {{- "" -}}
 {{end}}
 

@@ -5,13 +5,14 @@ import (
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
+	container2 "github.com/alumigo/i18n/container"
+	conversion2 "github.com/alumigo/i18n/conversion"
 	"golang.org/x/text/language"
 )
 
 type Key struct {
-	Translator container.MapContainerT[language.Tag, conversion.Parameter[*errors.Key]]
-	message    Message
-	ComposeHandler[*errors.Key]
+	*Language[*errors.Key]
+	message Message
 }
 
 func NewKey(
@@ -20,27 +21,46 @@ func NewKey(
 ) *Key {
 
 	result := &Key{
-		Translator: Translator,
-		message:    message,
+		Language: NewLanguage[*errors.Key](Translator),
+		message:  message,
 	}
-	result.ComposeHandler.MessageT = result
+	result.Language.ComposeHandler.MessageT = result
 
 	return result
 
 }
 
 func NewKeyDefault(
-	valueCallback func(v any) (string, error),
 	message Message,
 ) (*Key, error) {
 
-	tmpl, err := template3.NewKeyLanguageMapped(nil, valueCallback, language.English, nil)
+	valueEn, err := conversion2.NewValueEn()
 	if err != nil {
 		return nil, err
 	}
 
-	return NewKey(tmpl, message), nil
+	tmpl, err := template3.NewKey(nil, valueEn.ConvertParamT)
+	if err != nil {
+		return nil, err
+	}
 
+	mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Key](
+		tmpl,
+		language.English,
+		false,
+		nil,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	//tmpl, err := template3.NewKeyLanguageMapped(nil, valueCallback, language.English, nil)
+	//if err != nil {
+	//	return nil, err
+	//}
+
+	return NewKey(mapped, message), nil
 }
 
 func (r *Key) MessageT(
@@ -48,21 +68,21 @@ func (r *Key) MessageT(
 	lang language.Tag,
 ) (any, bool, error) {
 
-	translator, ok, err := r.Translator.GetItemT(lang)
+	result, ok, err := r.Language.MessageT(e, lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}
 
-	result, err2 := translator.ConvertParam(e)
-
 	if e.Previous != nil {
-		result2, ok2, err3 := r.message.Message(e.Previous, lang)
-		if !ok2 || err3 != nil {
-			return nil, ok2, err3
+
+		result2, ok2, err2 := r.message.Message(e.Previous, lang)
+
+		if !ok2 || err2 != nil {
+			return nil, ok2, err2
 		}
 
 		return []any{result, result2}, true, nil
 	}
 
-	return result, err2 == nil, err2
+	return result, ok, err
 }

@@ -3,8 +3,6 @@ package message
 import (
 	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
-	container2 "github.com/alumigo/i18n/container"
-	template2 "github.com/alumigo/strings/template"
 	"golang.org/x/text/language"
 )
 
@@ -24,21 +22,21 @@ func NewLanguage[Error error](
 	return result
 }
 
-func NewLanguageSubTemplate[Type error](
-	tmpl template2.Template,
-	defaultLanguage language.Tag,
-	includeParent bool,
-	options []language.MatchOption,
-) (*Language[Type], error) {
-
-	mapped, err := container2.NewMapLanguageFromTemplateKey[Type](tmpl, defaultLanguage, includeParent, options)
-	if err != nil {
-		return nil, err
-	}
-
-	return NewLanguage[Type](mapped), nil
-
-}
+//func NewLanguageSubTemplate[Type error](
+//	tmpl template2.Template,
+//	defaultLanguage language.Tag,
+//	includeParent bool,
+//	options []language.MatchOption,
+//) (*Language[Type], error) {
+//
+//	mapped, err := container2.NewMapLanguageFromTemplateKey[Type](tmpl, defaultLanguage, includeParent, options)
+//	if err != nil {
+//		return nil, err
+//	}
+//
+//	return NewLanguage[Type](mapped), nil
+//
+//}
 
 func (r *Language[Error]) MessageT(
 	e Error,

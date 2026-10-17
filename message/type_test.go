@@ -4,7 +4,6 @@ import (
 	"testing"
 
 	"github.com/alumigo/errors"
-	"github.com/alumigo/i18n/conversion"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )
@@ -47,9 +46,7 @@ func TestType(t *testing.T) {
 
 		t.Run(tc.name, func(t *testing.T) {
 
-			instances, err := conversion.NewTypeEn()
-			assert.NoError(t, err)
-			tmpl, err := NewTypeDefault(instances.ConvertParamT)
+			tmpl, err := NewTypeDefault()
 			assert.NoError(t, err)
 
 			result, ok, err2 := tmpl.Message(tc.argError, tc.argLang /*, tc.argHandlers*/)
