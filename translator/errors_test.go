@@ -49,7 +49,7 @@ func TestErrors(t *testing.T) {
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 
-			E := NewErrors(translator.Translates(tc.argSubHandlers))
+			E := NewErrors(translator.Translators(tc.argSubHandlers))
 			result, ok, err := E.TranslateT(tc.argErrors, language.English)
 			assert.Equal(t, tc.expectError, err)
 			assert.Equal(t, tc.expectOk, ok)

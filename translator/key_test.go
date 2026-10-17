@@ -31,7 +31,7 @@ func TestKey(t *testing.T) {
 			},
 			argLang:  language.English,
 			expectOk: true,
-			argHandlers: translator.Translates{
+			argHandlers: translator.Translators{
 				func() Translator {
 					tmpl := function.ReturnOrPanic(NewTypeDefault())
 					return tmpl

@@ -32,7 +32,7 @@ func NewValue(
 }
 
 func NewValueDefault(
-	message translator.TranslatorT[errors.Errors, any],
+	message translator.Translator,
 ) (*Value, error) {
 
 	valueEn, err := conversion2.NewValueEn()
