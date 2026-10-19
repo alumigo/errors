@@ -4,26 +4,29 @@ import (
 	"fmt"
 
 	"github.com/alumigo/errors"
+	"github.com/alumigo/translator"
 	"golang.org/x/text/language"
 )
 
 type Map struct {
-	ComposeHandler[errors.Map]
-	message Translator
+	translator.ComposeForFrom[error]
+	translator.ComposeForFromTo[error, errors.Map, any]
+	message translator.TranslatorFrom[error]
 }
 
-func NewMap(message Translator) *Map {
+func NewMap(message translator.TranslatorFrom[error]) *Map {
 
 	result := &Map{
 		message: message,
 	}
 
-	result.ComposeHandler.TranslatorT = result
+	result.ComposeForFrom.TranslatorFrom = result
+	result.ComposeForFromTo.TranslatorFromTo = result
 
 	return result
 }
 
-func (this *Map) TranslateT(
+func (this *Map) TranslateFromTo(
 	value errors.Map,
 	lang language.Tag,
 ) (any, bool, error) {
@@ -36,7 +39,7 @@ func (this *Map) TranslateT(
 			continue
 		}
 
-		subResult, ok, err2 := this.message.Translate(err, lang /*, handlers*/)
+		subResult, ok, err2 := this.message.TranslateFrom(err, lang /*, handlers*/)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}

@@ -2,25 +2,28 @@ package translator
 
 import (
 	"github.com/alumigo/errors"
+	"github.com/alumigo/translator"
 	"golang.org/x/text/language"
 )
 
 type Errors struct {
-	ComposeHandler[errors.Errors]
-	message Translator
+	translator.ComposeForFrom[error]
+	translator.ComposeForFromTo[error, errors.Errors, any]
+	message translator.TranslatorFrom[error]
 }
 
-func NewErrors(message Translator) *Errors {
+func NewErrors(message translator.TranslatorFrom[error]) *Errors {
 
 	result := &Errors{
 		message: message,
 	}
-	result.ComposeHandler.TranslatorT = result
+	result.ComposeForFrom.TranslatorFrom = result
+	result.ComposeForFromTo.TranslatorFromTo = result
 
 	return result
 }
 
-func (this *Errors) TranslateT(
+func (this *Errors) TranslateFromTo(
 	errors errors.Errors,
 	lang language.Tag,
 ) (any, bool, error) {
@@ -33,7 +36,7 @@ func (this *Errors) TranslateT(
 			continue
 		}
 
-		res, ok, err2 := this.message.Translate(err, lang)
+		res, ok, err2 := this.message.TranslateFrom(err, lang)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}

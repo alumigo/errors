@@ -4,9 +4,18 @@ import (
 	"testing"
 
 	"github.com/alumigo/errors"
+	"github.com/alumigo/function"
+	"github.com/alumigo/translator"
 	"github.com/stretchr/testify/assert"
 	"golang.org/x/text/language"
 )
+
+func TestTypeCompatibility(t *testing.T) {
+
+	var _ translator.Translator = function.ReturnOrPanic(NewTypeDefault())
+	var _ translator.TranslatorFrom[error] = function.ReturnOrPanic(NewTypeDefault())
+	var _ translator.TranslatorFromTo[*errors.Type, any] = function.ReturnOrPanic(NewTypeDefault())
+}
 
 func TestType(t *testing.T) {
 
@@ -14,7 +23,7 @@ func TestType(t *testing.T) {
 		name         string
 		argError     error
 		argLang      language.Tag
-		argHandlers  []Translator
+		argHandlers  []translator.TranslatorFrom[error]
 		expectResult string
 		expectOk     bool
 		expectError  error

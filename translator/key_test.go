@@ -17,7 +17,7 @@ func TestKey(t *testing.T) {
 		name         string
 		argError     error
 		argLang      language.Tag
-		argHandlers  Translator
+		argHandlers  translator.TranslatorFrom[error]
 		expectResult any
 		expectOk     bool
 		expectError  error
@@ -31,8 +31,8 @@ func TestKey(t *testing.T) {
 			},
 			argLang:  language.English,
 			expectOk: true,
-			argHandlers: translator.Translators{
-				func() Translator {
+			argHandlers: translator.TranslatorsFrom[error]{
+				func() translator.TranslatorFrom[error] {
 					tmpl := function.ReturnOrPanic(NewTypeDefault())
 					return tmpl
 				}(),
