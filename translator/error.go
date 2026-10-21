@@ -9,13 +9,13 @@ import (
 
 type Error[E error] struct {
 	translator.ComposeForFromTo[error, E, any]
-	translator.ComposeForFrom[error]
+	//translator.ComposeForFrom[error]
 }
 
 func NewError[E error]() *Error[E] {
 
 	result := &Error[E]{}
-	result.ComposeForFrom.TranslatorFrom = result
+	//result.ComposeForFrom.TranslatorFrom = result
 	result.ComposeForFromTo.TranslatorFromTo = result
 	return result
 }

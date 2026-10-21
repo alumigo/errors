@@ -5,6 +5,8 @@ import (
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
+	template2 "github.com/alumigo/template"
+	"github.com/alumigo/translator"
 	container2 "github.com/alumigo/translator/container"
 	conversion2 "github.com/alumigo/translator/conversion"
 	"golang.org/x/text/language"
@@ -12,17 +14,19 @@ import (
 
 type Type struct {
 	*Language[*errors.Type]
+	translator.ComposeFromAny[*errors.Type, any]
 }
 
 func NewType(
-	Translator container.MapContainerT[language.Tag, conversion.Parameter[*errors.Type]],
+	Translator container.MapContainerT[language.Tag, conversion.Conversion[*errors.Type, any]],
 ) *Type {
 
 	result := &Type{
 		Language: NewLanguage[*errors.Type](Translator),
 	}
-	result.ComposeForFrom.TranslatorFrom = result
+	//result.ComposeForFrom.TranslatorFrom = result
 	result.ComposeForFromTo.TranslatorFromTo = result
+	result.ComposeFromAny.TranslatorFromTo = result
 	//result.Language.ComposeTranslator.TranslatorT = result
 
 	return result
@@ -36,7 +40,7 @@ func NewTypeDefault() (*Type, error) {
 		return nil, err
 	}
 
-	tmpl, err := template3.NewType(nil, typeEn.ConvertParamT)
+	tmpl, err := template3.NewType(nil, template2.CallbackFromConversion(typeEn.Convert))
 	if err != nil {
 		return nil, err
 	}

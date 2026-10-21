@@ -9,19 +9,21 @@ import (
 )
 
 type Map struct {
-	translator.ComposeForFrom[error]
-	translator.ComposeForFromTo[error, errors.Map, any]
-	message translator.TranslatorFrom[error]
+	translator.ComposeFromAny[errors.Map, any]
+	//translator.ComposeForFromTo[]
+	//translator.ComposeForFrom[error]
+	//translator.ComposeForFromTo[error, errors.Map, any]
+	message translator.Translator
 }
 
-func NewMap(message translator.TranslatorFrom[error]) *Map {
+func NewMap(message translator.Translator) *Map {
 
 	result := &Map{
 		message: message,
 	}
 
-	result.ComposeForFrom.TranslatorFrom = result
-	result.ComposeForFromTo.TranslatorFromTo = result
+	//result.ComposeForFrom.TranslatorFrom = result
+	result.ComposeFromAny.TranslatorFromTo = result
 
 	return result
 }
@@ -39,7 +41,7 @@ func (this *Map) TranslateFromTo(
 			continue
 		}
 
-		subResult, ok, err2 := this.message.TranslateFrom(err, lang /*, handlers*/)
+		subResult, ok, err2 := this.message.Translate(err, lang /*, handlers*/)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}

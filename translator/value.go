@@ -5,6 +5,7 @@ import (
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
+	template2 "github.com/alumigo/template"
 	"github.com/alumigo/translator"
 	container2 "github.com/alumigo/translator/container"
 	conversion2 "github.com/alumigo/translator/conversion"
@@ -13,12 +14,12 @@ import (
 
 type Value struct {
 	*Language[*errors.Value]
-	message translator.TranslatorFrom[error]
+	message translator.TranslatorFromTo[error, any]
 }
 
 func NewValue(
-	Translator container.MapContainerT[language.Tag, conversion.Parameter[*errors.Value]],
-	message translator.TranslatorFrom[error],
+	Translator container.MapContainerT[language.Tag, conversion.Conversion[*errors.Value, any]],
+	message translator.TranslatorFromTo[error, any],
 ) *Value {
 
 	result := &Value{
@@ -26,7 +27,7 @@ func NewValue(
 		message:  message,
 	}
 	//result.Language.ComposeTranslator.TranslatorT = result
-	result.ComposeForFrom.TranslatorFrom = result
+	//result.ComposeForFrom.TranslatorFrom = result
 	result.ComposeForFromTo.TranslatorFromTo = result
 
 	return result
@@ -34,7 +35,7 @@ func NewValue(
 }
 
 func NewValueDefault(
-	message translator.TranslatorFrom[error],
+	message translator.TranslatorFromTo[error, any],
 ) (*Value, error) {
 
 	valueEn, err := conversion2.NewValueEn()
@@ -42,7 +43,7 @@ func NewValueDefault(
 		return nil, err
 	}
 
-	tmpl, err := template3.NewValue(nil, valueEn.ConvertParamT)
+	tmpl, err := template3.NewValue(nil, template2.CallbackFromConversion(valueEn.Convert))
 	if err != nil {
 		return nil, err
 	}
@@ -73,7 +74,7 @@ func (r *Value) TranslateFromTo(
 
 	if e.Previous != nil {
 
-		result2, ok2, err2 := r.message.TranslateFrom(e.Previous, lang)
+		result2, ok2, err2 := r.message.TranslateFromTo(e.Previous, lang)
 
 		if !ok2 || err2 != nil {
 			return nil, ok2, err2

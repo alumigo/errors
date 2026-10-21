@@ -8,19 +8,19 @@ import (
 )
 
 type Language[Error error] struct {
-	translator.ComposeForFrom[error]
+	//translator.ComposeForFrom[error]
 	translator.ComposeForFromTo[error, Error, any]
-	container.MapContainerT[language.Tag, conversion.Parameter[Error]]
+	container.MapContainerT[language.Tag, conversion.Conversion[Error, any]]
 }
 
 func NewLanguage[Error error](
-	translator container.MapContainerT[language.Tag, conversion.Parameter[Error]],
+	translator container.MapContainerT[language.Tag, conversion.Conversion[Error, any]],
 ) *Language[Error] {
 
 	result := &Language[Error]{
 		MapContainerT: translator,
 	}
-	result.ComposeForFrom.TranslatorFrom = result
+	//result.ComposeForFrom.TranslatorFrom = result
 	result.ComposeForFromTo.TranslatorFromTo = result
 	return result
 }
@@ -35,6 +35,6 @@ func (r *Language[Error]) TranslateFromTo(
 		return nil, ok, err
 	}
 
-	result, err2 := t.ConvertParam(e)
-	return result, err2 == nil, err2
+	result, ok2, err2 := t.Convert(e)
+	return result, ok2, err2
 }
