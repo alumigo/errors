@@ -8,28 +8,28 @@ import (
 
 type Unwrapper[E errors.Unwrappable] struct {
 	//translator.ComposeForFrom[error]
-	translator.ComposeForFromTo[error, E, any]
+	//translator.ComposeForFromTo[error, E, any]
 	translator.ComposeFromAny[E, any]
-	message translator.Translator
+	message translator.TranslatorAny
 }
 
 func NewUnwrapper[E errors.Unwrappable](
-	message translator.Translator,
+	message translator.TranslatorAny,
 ) *Unwrapper[E] {
 
 	result := &Unwrapper[E]{
 		message: message,
 	}
 	//result.ComposeForFrom.TranslatorFrom = result
-	result.ComposeForFromTo.TranslatorFromTo = result
-	result.ComposeFromAny.TranslatorFromTo = result
+	//result.ComposeForFromTo.TranslatorFromTo = result
+	result.ComposeFromAny.Translator = result
 
 	return result
 }
 
-func (this *Unwrapper[E]) TranslateFromTo(value E, lang language.Tag) (any, bool, error) {
+func (this *Unwrapper[E]) Translate(value E, lang language.Tag) (any, bool, error) {
 
-	result, ok, err2 := this.message.Translate(value.Unwrap(), lang)
+	result, ok, err2 := this.message.TranslateAny(value.Unwrap(), lang)
 	if ok || err2 != nil {
 		return result, ok, err2
 	}

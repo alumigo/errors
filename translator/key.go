@@ -14,12 +14,12 @@ import (
 
 type Key struct {
 	*Language[*errors.Key]
-	message translator.TranslatorFromTo[error, any]
+	message translator.Translator[error, any]
 }
 
 func NewKey(
 	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Key, any]],
-	message translator.TranslatorFromTo[error, any],
+	message translator.Translator[error, any],
 ) *Key {
 
 	result := &Key{
@@ -27,13 +27,13 @@ func NewKey(
 		message:  message,
 	}
 	//result.Language.ComposeForFrom.TranslatorFrom = result
-	result.Language.ComposeForFromTo.TranslatorFromTo = result
+	result.Language.ComposeFromAny.Translator = result
 
 	return result
 
 }
 
-func NewKeyDefault(message translator.TranslatorFromTo[error, any]) (*Key, error) {
+func NewKeyDefault(message translator.Translator[error, any]) (*Key, error) {
 
 	valueEn, err := conversion2.NewValueEn()
 	if err != nil {
@@ -59,19 +59,19 @@ func NewKeyDefault(message translator.TranslatorFromTo[error, any]) (*Key, error
 	return NewKey(mapped, message), nil
 }
 
-func (r *Key) TranslateFromTo(
+func (r *Key) Translate(
 	e *errors.Key,
 	lang language.Tag,
 ) (any, bool, error) {
 
-	result, ok, err := r.Language.TranslateFromTo(e, lang)
+	result, ok, err := r.Language.Translate(e, lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}
 
 	if e.Previous != nil {
 
-		result2, ok2, err2 := r.message.TranslateFromTo(e.Previous, lang)
+		result2, ok2, err2 := r.message.Translate(e.Previous, lang)
 
 		if !ok2 || err2 != nil {
 			return nil, ok2, err2

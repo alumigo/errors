@@ -17,7 +17,7 @@ func TestKey(t *testing.T) {
 		name         string
 		argError     error
 		argLang      language.Tag
-		argHandlers  translator.TranslatorFrom[error]
+		argHandlers  translator.Translator[error, any]
 		expectResult any
 		expectOk     bool
 		expectError  error
@@ -31,9 +31,9 @@ func TestKey(t *testing.T) {
 			},
 			argLang:  language.English,
 			expectOk: true,
-			argHandlers: translator.TranslatorsFrom[error]{
-				func() translator.TranslatorFrom[error] {
-					tmpl := function.ReturnOrPanic(NewTypeDefault())
+			argHandlers: translator.Translators[error, any]{
+				func() translator.Translator[error, any] {
+					tmpl := NewWrapErrorParam[*errors.Type, any](function.ReturnOrPanic(NewTypeDefault()))
 					return tmpl
 				}(),
 			},
@@ -49,7 +49,7 @@ func TestKey(t *testing.T) {
 			)
 			assert.NoError(t, err)
 
-			result, ok, err2 := tmpl.Translate(tc.argError, tc.argLang)
+			result, ok, err2 := tmpl.TranslateAny(tc.argError, tc.argLang)
 			assert.Equal(t, tc.expectResult, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err2)

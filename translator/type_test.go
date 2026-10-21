@@ -12,9 +12,8 @@ import (
 
 func TestTypeCompatibility(t *testing.T) {
 
-	var _ translator.Translator = function.ReturnOrPanic(NewTypeDefault())
-	var _ translator.TranslatorFrom[error] = function.ReturnOrPanic(NewTypeDefault())
-	var _ translator.TranslatorFromTo[*errors.Type, any] = function.ReturnOrPanic(NewTypeDefault())
+	var _ translator.TranslatorAny = function.ReturnOrPanic(NewTypeDefault())
+	var _ translator.Translator[*errors.Type, any] = function.ReturnOrPanic(NewTypeDefault())
 }
 
 func TestType(t *testing.T) {
@@ -23,7 +22,7 @@ func TestType(t *testing.T) {
 		name         string
 		argError     error
 		argLang      language.Tag
-		argHandlers  []translator.TranslatorFrom[error]
+		argHandlers  []translator.Translator[error, any]
 		expectResult string
 		expectOk     bool
 		expectError  error
@@ -58,7 +57,7 @@ func TestType(t *testing.T) {
 			tmpl, err := NewTypeDefault()
 			assert.NoError(t, err)
 
-			result, ok, err2 := tmpl.Translate(tc.argError, tc.argLang /*, tc.argHandlers*/)
+			result, ok, err2 := tmpl.TranslateAny(tc.argError, tc.argLang /*, tc.argHandlers*/)
 			assert.Equal(t, tc.expectResult, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err2)

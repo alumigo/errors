@@ -16,7 +16,7 @@ func TestMap(t *testing.T) {
 	tests := []struct {
 		name           string
 		argErrors      errors.Map
-		argSubHandlers []translator.TranslatorFrom[error]
+		argSubHandlers []translator.Translator[error, any]
 		expectResult   any
 		expectOk       bool
 		expectError    error
@@ -29,8 +29,8 @@ func TestMap(t *testing.T) {
 		},
 		{
 			name: "ignores nil entries and falls back to error strings",
-			argSubHandlers: []translator.TranslatorFrom[error]{
-				function.ReturnOrPanic(NewTypeDefault()),
+			argSubHandlers: []translator.Translator[error, any]{
+				NewWrapErrorParam[*errors.Type, any](function.ReturnOrPanic(NewTypeDefault())),
 				NewError[error](),
 			},
 			argErrors: errors.Map{
@@ -46,10 +46,11 @@ func TestMap(t *testing.T) {
 	}
 
 	for _, tc := range tests {
+
 		t.Run(tc.name, func(t *testing.T) {
 
-			instance := NewMap(translator.TranslatorsFrom[error](tc.argSubHandlers))
-			result, ok, err := instance.TranslateFromTo(tc.argErrors, language.English)
+			instance := NewMap(translator.Translators[error, any](tc.argSubHandlers))
+			result, ok, err := instance.Translate(tc.argErrors, language.English)
 			assert.Equal(t, tc.expectError, err)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectResult, result)

@@ -13,22 +13,22 @@ type Map struct {
 	//translator.ComposeForFromTo[]
 	//translator.ComposeForFrom[error]
 	//translator.ComposeForFromTo[error, errors.Map, any]
-	message translator.Translator
+	message translator.TranslatorAny
 }
 
-func NewMap(message translator.Translator) *Map {
+func NewMap(message translator.TranslatorAny) *Map {
 
 	result := &Map{
 		message: message,
 	}
 
 	//result.ComposeForFrom.TranslatorFrom = result
-	result.ComposeFromAny.TranslatorFromTo = result
+	result.ComposeFromAny.Translator = result
 
 	return result
 }
 
-func (this *Map) TranslateFromTo(
+func (this *Map) Translate(
 	value errors.Map,
 	lang language.Tag,
 ) (any, bool, error) {
@@ -41,7 +41,7 @@ func (this *Map) TranslateFromTo(
 			continue
 		}
 
-		subResult, ok, err2 := this.message.Translate(err, lang /*, handlers*/)
+		subResult, ok, err2 := this.message.TranslateAny(err, lang /*, handlers*/)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}

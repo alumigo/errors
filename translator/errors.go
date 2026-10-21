@@ -11,21 +11,21 @@ type Errors struct {
 	translator.ComposeFromAny[errors.Errors, any]
 
 	//translator.ComposeForFromTo[error, errors.Errors, any]
-	message translator.Translator
+	message translator.TranslatorAny
 }
 
-func NewErrors(message translator.Translator) *Errors {
+func NewErrors(message translator.TranslatorAny) *Errors {
 
 	result := &Errors{
 		message: message,
 	}
 	//result.ComposeForFrom.TranslatorFrom = result
-	result.ComposeFromAny.TranslatorFromTo = result
+	result.ComposeFromAny.Translator = result
 
 	return result
 }
 
-func (this *Errors) TranslateFromTo(
+func (this *Errors) Translate(
 	errors errors.Errors,
 	lang language.Tag,
 ) (any, bool, error) {
@@ -38,7 +38,7 @@ func (this *Errors) TranslateFromTo(
 			continue
 		}
 
-		res, ok, err2 := this.message.Translate(err, lang)
+		res, ok, err2 := this.message.TranslateAny(err, lang)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}

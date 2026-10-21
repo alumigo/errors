@@ -8,7 +8,6 @@ import (
 
 func TestLanguageCompatibility(t *testing.T) {
 
-	var _ translator.Translator = NewLanguage[error](nil)
-	var _ translator.TranslatorFrom[error] = NewLanguage[error](nil)
-	var _ translator.TranslatorFromTo[error, any] = NewLanguage[error](nil)
+	var _ translator.TranslatorAny = NewLanguage[error](nil)
+	var _ translator.Translator[error, any] = NewLanguage[error](nil)
 }
