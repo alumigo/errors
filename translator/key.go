@@ -18,7 +18,7 @@ type Key struct {
 }
 
 func NewKey(
-	Translator container.MapContainerT[language.Tag, conversion.Conversion[*errors.Key, any]],
+	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Key, any]],
 	message translator.TranslatorFromTo[error, any],
 ) *Key {
 

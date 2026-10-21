@@ -18,7 +18,7 @@ type Value struct {
 }
 
 func NewValue(
-	Translator container.MapContainerT[language.Tag, conversion.Conversion[*errors.Value, any]],
+	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Value, any]],
 	message translator.TranslatorFromTo[error, any],
 ) *Value {
 

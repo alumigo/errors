@@ -18,7 +18,7 @@ type Type struct {
 }
 
 func NewType(
-	Translator container.MapContainerT[language.Tag, conversion.Conversion[*errors.Type, any]],
+	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Type, any]],
 ) *Type {
 
 	result := &Type{
