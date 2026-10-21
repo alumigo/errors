@@ -10,9 +10,6 @@ import (
 
 type Map struct {
 	translator.ComposeFromAny[errors.Map, any]
-	//translator.ComposeForFromTo[]
-	//translator.ComposeForFrom[error]
-	//translator.ComposeForFromTo[error, errors.Map, any]
 	message translator.TranslatorAny
 }
 
@@ -22,7 +19,6 @@ func NewMap(message translator.TranslatorAny) *Map {
 		message: message,
 	}
 
-	//result.ComposeForFrom.TranslatorFrom = result
 	result.ComposeFromAny.Translator = result
 
 	return result

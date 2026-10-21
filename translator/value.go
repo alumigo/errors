@@ -14,12 +14,12 @@ import (
 
 type Value struct {
 	*Language[*errors.Value]
-	message translator.Translator[error, any]
+	message translator.TranslatorAny
 }
 
 func NewValue(
 	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Value, any]],
-	message translator.Translator[error, any],
+	message translator.TranslatorAny,
 ) *Value {
 
 	result := &Value{
@@ -33,7 +33,7 @@ func NewValue(
 }
 
 func NewValueDefault(
-	message translator.Translator[error, any],
+	message translator.TranslatorAny,
 ) (*Value, error) {
 
 	valueEn, err := conversion2.NewValueEn()
@@ -60,19 +60,16 @@ func NewValueDefault(
 	return NewValue(mapped, message), nil
 }
 
-func (r *Value) TranslateFromTo(
-	e *errors.Value,
-	lang language.Tag,
-) (any, bool, error) {
+func (this *Value) Translate(e *errors.Value, lang language.Tag) (any, bool, error) {
 
-	result, ok, err := r.Language.Translate(e, lang)
+	result, ok, err := this.Language.Translate(e, lang)
 	if !ok || err != nil {
 		return nil, ok, err
 	}
 
 	if e.Previous != nil {
 
-		result2, ok2, err2 := r.message.Translate(e.Previous, lang)
+		result2, ok2, err2 := this.message.TranslateAny(e.Previous, lang)
 
 		if !ok2 || err2 != nil {
 			return nil, ok2, err2

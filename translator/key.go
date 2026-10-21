@@ -14,12 +14,12 @@ import (
 
 type Key struct {
 	*Language[*errors.Key]
-	message translator.Translator[error, any]
+	message translator.TranslatorAny
 }
 
 func NewKey(
 	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Key, any]],
-	message translator.Translator[error, any],
+	message translator.TranslatorAny,
 ) *Key {
 
 	result := &Key{
@@ -33,7 +33,7 @@ func NewKey(
 
 }
 
-func NewKeyDefault(message translator.Translator[error, any]) (*Key, error) {
+func NewKeyDefault(message translator.TranslatorAny) (*Key, error) {
 
 	valueEn, err := conversion2.NewValueEn()
 	if err != nil {
@@ -71,7 +71,7 @@ func (r *Key) Translate(
 
 	if e.Previous != nil {
 
-		result2, ok2, err2 := r.message.Translate(e.Previous, lang)
+		result2, ok2, err2 := r.message.TranslateAny(e.Previous, lang)
 
 		if !ok2 || err2 != nil {
 			return nil, ok2, err2

@@ -23,10 +23,7 @@ func NewType(
 	result := &Type{
 		Language: NewLanguage[*errors.Type](Translator),
 	}
-	//result.ComposeForFrom.TranslatorFrom = result
-	//result.ComposeForFromTo.TranslatorFromTo = result
 	result.ComposeFromAny.Translator = result
-	//result.Language.ComposeTranslator.TranslatorT = result
 
 	return result
 

@@ -7,10 +7,8 @@ import (
 )
 
 type Errors struct {
-	//translator.ComposeForFrom[error]
 	translator.ComposeFromAny[errors.Errors, any]
 
-	//translator.ComposeForFromTo[error, errors.Errors, any]
 	message translator.TranslatorAny
 }
 
@@ -19,7 +17,6 @@ func NewErrors(message translator.TranslatorAny) *Errors {
 	result := &Errors{
 		message: message,
 	}
-	//result.ComposeForFrom.TranslatorFrom = result
 	result.ComposeFromAny.Translator = result
 
 	return result

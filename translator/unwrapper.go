@@ -7,8 +7,6 @@ import (
 )
 
 type Unwrapper[E errors.Unwrappable] struct {
-	//translator.ComposeForFrom[error]
-	//translator.ComposeForFromTo[error, E, any]
 	translator.ComposeFromAny[E, any]
 	message translator.TranslatorAny
 }
@@ -20,8 +18,6 @@ func NewUnwrapper[E errors.Unwrappable](
 	result := &Unwrapper[E]{
 		message: message,
 	}
-	//result.ComposeForFrom.TranslatorFrom = result
-	//result.ComposeForFromTo.TranslatorFromTo = result
 	result.ComposeFromAny.Translator = result
 
 	return result
