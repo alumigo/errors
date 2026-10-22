@@ -57,7 +57,7 @@ func TestType(t *testing.T) {
 			tmpl, err := NewTypeDefault()
 			assert.NoError(t, err)
 
-			result, ok, err2 := tmpl.TranslateAny(tc.argError, tc.argLang /*, tc.argHandlers*/)
+			result, ok, err2 := tmpl.TranslateAny(tc.argError, tc.argLang)
 			assert.Equal(t, tc.expectResult, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err2)

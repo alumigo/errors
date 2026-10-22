@@ -37,7 +37,7 @@ func (this *Map) Translate(
 			continue
 		}
 
-		subResult, ok, err2 := this.message.TranslateAny(err, lang /*, handlers*/)
+		subResult, ok, err2 := this.message.TranslateAny(err, lang)
 		if !ok || err2 != nil {
 			return nil, ok, err2
 		}
