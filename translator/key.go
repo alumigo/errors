@@ -1,7 +1,6 @@
 package translator
 
 import (
-	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
@@ -18,7 +17,8 @@ type Key struct {
 }
 
 func NewKey(
-	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Key, any]],
+	//Translator container.MapContainer[[]language.Tag, conversion.Conversion[*errors.Key, any]],
+	Translator conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Key, any]],
 	message translator.TranslatorAny,
 ) *Key {
 
@@ -45,23 +45,34 @@ func NewKeyDefault(message translator.TranslatorAny) (*Key, error) {
 		return nil, err
 	}
 
-	mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Key](
-		tmpl,
-		language.English,
-		false,
-		nil,
-	)
-
+	mapped, err := template2.SplitLanguage(tmpl, false)
 	if err != nil {
 		return nil, err
 	}
 
-	return NewKey(mapped, message), nil
+	template := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
+
+	conversions := container2.NewMapLanguageWrapConversion[*errors.Key](template)
+
+	return NewKey(conversions, message), nil
+
+	//mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Key](
+	//	tmpl,
+	//	language.English,
+	//	false,
+	//	nil,
+	//)
+	//
+	//if err != nil {
+	//	return nil, err
+	//}
+	//
+	//return NewKey(mapped, message), nil
 }
 
 func (r *Key) Translate(
 	e *errors.Key,
-	lang language.Tag,
+	lang []language.Tag,
 ) (any, bool, error) {
 
 	result, ok, err := r.Language.Translate(e, lang)

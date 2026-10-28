@@ -49,7 +49,7 @@ func TestKey(t *testing.T) {
 			)
 			assert.NoError(t, err)
 
-			result, ok, err2 := tmpl.TranslateAny(tc.argError, tc.argLang)
+			result, ok, err2 := tmpl.TranslateAny(tc.argError, []language.Tag{tc.argLang})
 			assert.Equal(t, tc.expectResult, result)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectError, err2)

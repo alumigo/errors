@@ -1,7 +1,6 @@
 package translator
 
 import (
-	"github.com/alumigo/container"
 	"github.com/alumigo/conversion"
 	"github.com/alumigo/errors"
 	template3 "github.com/alumigo/errors/template"
@@ -17,7 +16,8 @@ type Type struct {
 }
 
 func NewType(
-	Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Type, any]],
+	//Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Type, any]],
+	Translator conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Type, any]],
 ) *Type {
 
 	result := &Type{
@@ -41,16 +41,25 @@ func NewTypeDefault() (*Type, error) {
 		return nil, err
 	}
 
-	mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Type](
-		tmpl,
-		language.English,
-		false,
-		nil,
-	)
-
+	mapped, err := template2.SplitLanguage(tmpl, false)
 	if err != nil {
 		return nil, err
 	}
 
-	return NewType(mapped), nil
+	//mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Type](
+	//	tmpl,
+	//	language.English,
+	//	false,
+	//	nil,
+	//)
+	//
+	//if err != nil {
+	//	return nil, err
+	//}
+
+	template := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
+
+	conversions := container2.NewMapLanguageWrapConversion[*errors.Type](template)
+
+	return NewType(conversions), nil
 }

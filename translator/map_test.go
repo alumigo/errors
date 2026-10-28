@@ -50,7 +50,7 @@ func TestMap(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 
 			instance := NewMap(translator.Translators[error, any](tc.argSubHandlers))
-			result, ok, err := instance.Translate(tc.argErrors, language.English)
+			result, ok, err := instance.Translate(tc.argErrors, []language.Tag{language.English})
 			assert.Equal(t, tc.expectError, err)
 			assert.Equal(t, tc.expectOk, ok)
 			assert.Equal(t, tc.expectResult, result)

@@ -30,5 +30,5 @@ func NewTypeFromValue(
 
 func (receiver *Type) Error() string {
 
-	return fmt.Sprintf(`expected type '%s', got '%s'`, receiver.Expected, receiver.Given)
+	return fmt.Sprintf(`expected type '%s', got '%s'`, receiver.Expected.String(), receiver.Given.String())
 }

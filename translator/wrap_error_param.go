@@ -18,7 +18,7 @@ func NewWrapErrorParam[F error, T any](
 	}
 }
 
-func (r *WrapErrorParam[F, T]) Translate(e error, lang language.Tag) (T, bool, error) {
+func (r *WrapErrorParam[F, T]) Translate(e error, lang []language.Tag) (T, bool, error) {
 
 	f, ok := e.(F)
 	if ok {

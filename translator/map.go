@@ -26,7 +26,7 @@ func NewMap(message translator.TranslatorAny) *Map {
 
 func (this *Map) Translate(
 	value errors.Map,
-	lang language.Tag,
+	lang []language.Tag,
 ) (any, bool, error) {
 
 	results := make(map[string]any, len(value))

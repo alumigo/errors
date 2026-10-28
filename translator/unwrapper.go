@@ -6,16 +6,16 @@ import (
 	"golang.org/x/text/language"
 )
 
-type Unwrapper[E errors.Unwrappable] struct {
-	translator.ComposeFromAny[E, any]
+type Unwrapper[Error errors.Unwrappable] struct {
+	translator.ComposeFromAny[Error, any]
 	message translator.TranslatorAny
 }
 
-func NewUnwrapper[E errors.Unwrappable](
+func NewUnwrapper[Error errors.Unwrappable](
 	message translator.TranslatorAny,
-) *Unwrapper[E] {
+) *Unwrapper[Error] {
 
-	result := &Unwrapper[E]{
+	result := &Unwrapper[Error]{
 		message: message,
 	}
 	result.ComposeFromAny.Translator = result
@@ -23,11 +23,11 @@ func NewUnwrapper[E errors.Unwrappable](
 	return result
 }
 
-func (this *Unwrapper[E]) Translate(value E, lang language.Tag) (any, bool, error) {
+func (this *Unwrapper[Error]) Translate(value Error, lang []language.Tag) (any, bool, error) {
 
-	result, ok, err2 := this.message.TranslateAny(value.Unwrap(), lang)
-	if ok || err2 != nil {
-		return result, ok, err2
+	result, ok, translateErr := this.message.TranslateAny(value.Unwrap(), lang)
+	if ok || translateErr != nil {
+		return result, ok, translateErr
 	}
 
 	return nil, false, nil

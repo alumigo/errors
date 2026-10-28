@@ -24,7 +24,7 @@ func NewErrors(message translator.TranslatorAny) *Errors {
 
 func (this *Errors) Translate(
 	errors errors.Errors,
-	lang language.Tag,
+	lang []language.Tag,
 ) (any, bool, error) {
 
 	results := make([]any, 0, len(errors))
