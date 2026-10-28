@@ -17,7 +17,6 @@ type Key struct {
 }
 
 func NewKey(
-	//Translator container.MapContainer[[]language.Tag, conversion.Conversion[*errors.Key, any]],
 	Translator conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Key, any]],
 	message translator.TranslatorAny,
 ) *Key {
@@ -26,7 +25,6 @@ func NewKey(
 		Language: NewLanguage[*errors.Key](Translator),
 		message:  message,
 	}
-	//result.Language.ComposeForFrom.TranslatorFrom = result
 	result.Language.ComposeFromAny.Translator = result
 
 	return result
@@ -56,18 +54,6 @@ func NewKeyDefault(message translator.TranslatorAny) (*Key, error) {
 
 	return NewKey(conversions, message), nil
 
-	//mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Key](
-	//	tmpl,
-	//	language.English,
-	//	false,
-	//	nil,
-	//)
-	//
-	//if err != nil {
-	//	return nil, err
-	//}
-	//
-	//return NewKey(mapped, message), nil
 }
 
 func (r *Key) Translate(

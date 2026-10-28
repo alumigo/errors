@@ -17,9 +17,7 @@ type Value struct {
 }
 
 func NewValue(
-	//Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Value, any]],
 	Translator conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Value, any]],
-
 	message translator.TranslatorAny,
 ) *Value {
 
@@ -46,17 +44,6 @@ func NewValueDefault(
 	if err != nil {
 		return nil, err
 	}
-
-	//mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Value](
-	//	tmpl,
-	//	language.English,
-	//	false,
-	//	nil,
-	//)
-	//
-	//if err != nil {
-	//	return nil, err
-	//}
 
 	mapped, err := template2.SplitLanguage(tmpl, false)
 	if err != nil {

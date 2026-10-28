@@ -12,11 +12,9 @@ import (
 
 type Type struct {
 	*Language[*errors.Type]
-	//translator.ComposeFromAny[*errors.Type, any]
 }
 
 func NewType(
-	//Translator container.MapContainer[language.Tag, conversion.Conversion[*errors.Type, any]],
 	Translator conversion.Conversion[[]language.Tag, conversion.Conversion[*errors.Type, any]],
 ) *Type {
 
@@ -45,17 +43,6 @@ func NewTypeDefault() (*Type, error) {
 	if err != nil {
 		return nil, err
 	}
-
-	//mapped, err := container2.NewMapLanguageFromTemplateKey[*errors.Type](
-	//	tmpl,
-	//	language.English,
-	//	false,
-	//	nil,
-	//)
-	//
-	//if err != nil {
-	//	return nil, err
-	//}
 
 	template := container2.NewMapLanguageWithDefaultLanguage[template2.Template](mapped, language.English, nil)
 
