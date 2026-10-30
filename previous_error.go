@@ -11,5 +11,10 @@ func (this PreviousError) Unwrap() error {
 
 func (this PreviousError) Error() string {
 
-	return this.Previous.Error()
+	if this.Previous != nil {
+
+		return this.Previous.Error()
+	}
+
+	return ""
 }
