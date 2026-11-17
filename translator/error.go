@@ -1,8 +1,6 @@
 package translator
 
 import (
-	"fmt"
-
 	"github.com/alumigo/translator"
 	"golang.org/x/text/language"
 )
@@ -18,8 +16,8 @@ func NewError[E error]() *Error[E] {
 	return result
 }
 
-func (this *Error[E]) Translate(errs E, _ []language.Tag) (any, bool, error) {
+func (this *Error[E]) Translate(e E, _ []language.Tag) (any, bool, error) {
 
-	return fmt.Sprintf("%T: %s", errs, errs.Error()), true, nil
+	return e.Error(), true, nil
 
 }

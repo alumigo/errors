@@ -22,5 +22,5 @@ func NewKey(
 
 func (receiver *Key) Error() string {
 
-	return fmt.Sprintf("key '%v' is invalid. %v", receiver.Given, receiver.Previous)
+	return fmt.Sprintf("key '%v' is invalid. %s", receiver.Given, receiver.PreviousError.Error())
 }
