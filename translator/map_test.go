@@ -39,7 +39,7 @@ func TestMap(t *testing.T) {
 			},
 			expectResult: map[string]any{
 				"name":    `expected type 'string', actual 'int'.`,
-				"address": "*errors.errorString: error",
+				"address": "error",
 			},
 			expectOk: true,
 		},

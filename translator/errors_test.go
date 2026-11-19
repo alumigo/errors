@@ -40,7 +40,7 @@ func TestErrors(t *testing.T) {
 			},
 			expectResult: []any{
 				"expected type 'string', actual 'int'.",
-				"*errors.errorString: error",
+				"error",
 			},
 			expectOk: true,
 		},
